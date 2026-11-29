@@ -23,7 +23,7 @@
 
 <img src="assets/h-work.svg" width="100%" alt="Selected work — پروژه‌ها" />
 
-<a href="https://github.com/sahandmusanezhad/caro"><img src="assets/card-caro.svg" width="100%" alt="CARO — an evidence-grounded, uncertainty-aware decision engine for used-car listings. It estimates a market range, then tries to prove itself wrong. 3,407 test assertions, 84 recorded decisions, 4 market adapters. Python, NumPy, FastAPI, Next.js 15, TypeScript." /></a>
+<a href="https://github.com/sahandmusanezhad/caro"><img src="assets/card-caro.svg" width="100%" alt="CARO — an evidence-grounded, uncertainty-aware decision engine for used-car listings. It estimates a market range, then tries to prove itself wrong. 4,217 test assertions, 137 recorded decisions, 4 market adapters. Python, NumPy, FastAPI, Next.js 15, TypeScript." /></a>
 
 <p align="center">
   <a href="https://caro-rho.vercel.app"><b>▶ Live demo</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/sahandmusanezhad/caro">Source</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/sahandmusanezhad/caro/blob/main/docs/ARCHITECTURE.md">Architecture</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://github.com/sahandmusanezhad/caro/blob/main/docs/DECISIONS.md">Decision log</a>
