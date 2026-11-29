@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+# What the Profile assets workflow builds and publishes to the output
+# branch, and the offline preview named in profile_stats.py's docstring:
+# a local run of either leaves these behind, and none belongs on main.
+dist/
+stats-demo.svg
