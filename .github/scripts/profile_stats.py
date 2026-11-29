@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 QUERY = """
@@ -90,10 +91,16 @@ def _fetch(query, login, token):
             return data["data"]["user"]
         except QueryError:
             raise
-        except Exception as e:  # network blips and 502s from the API are worth a retry
+        except urllib.error.HTTPError as e:
+            # A rate limit (403, 429) or a 5xx can pass; a bad token (401), a wrong
+            # URL (404) or a refused query (400, 422) gets the same answer next time.
+            if e.code < 500 and e.code not in (403, 429):
+                raise SystemExit(f"GitHub API refused the request: {e}")
             last = e
-            if attempt + 1 < attempts:  # after the last try there is nothing left to wait for
-                time.sleep(2 ** attempt * 3)
+        except Exception as e:  # network blips and timeouts are worth a retry
+            last = e
+        if attempt + 1 < attempts:  # after the last try there is nothing left to wait for
+            time.sleep(2 ** attempt * 3)
     raise SystemExit(f"GitHub API failed: {last}")
 
 
