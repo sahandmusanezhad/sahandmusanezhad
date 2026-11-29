@@ -77,7 +77,8 @@ def fetch(login, token):
 def _fetch(query, login, token):
     body = json.dumps({"query": query, "variables": {"login": login}}).encode()
     last = None
-    for attempt in range(4):
+    attempts = 4
+    for attempt in range(attempts):
         req = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
             "Authorization": f"bearer {token}", "Content-Type": "application/json",
             "User-Agent": "profile-stats"})
@@ -91,7 +92,8 @@ def _fetch(query, login, token):
             raise
         except Exception as e:  # network blips and 502s from the API are worth a retry
             last = e
-            time.sleep(2 ** attempt * 3)
+            if attempt + 1 < attempts:  # after the last try there is nothing left to wait for
+                time.sleep(2 ** attempt * 3)
     raise SystemExit(f"GitHub API failed: {last}")
 
 
