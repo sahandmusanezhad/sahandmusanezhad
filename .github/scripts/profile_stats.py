@@ -168,6 +168,11 @@ def chip(x, y, label, value):
     return f'<rect x="{x}" y="{y}" width="{w:.1f}" height="32" rx="16" fill="#10101D" stroke="#26263F"/>{v}{l}', w
 
 
+def count(n, noun):
+    """'1 day', '15 days': the card's description is read aloud as written."""
+    return f"{n:,} {noun}" if n == 1 else f"{n:,} {noun}s"
+
+
 def render(s):
     W, H = 1200, 340
     o = []
@@ -261,7 +266,7 @@ def render(s):
            "@media (prefers-reduced-motion: reduce){*{animation:none!important}}")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none" role="img" aria-labelledby="t d">
 <title id="t">GitHub activity</title>
-<desc id="d">{s["total"]:,} contributions in the last 12 months on {s["active"]} active days; current streak {s["current"]} days, longest {s["longest"]} days.</desc>
+<desc id="d">{count(s["total"], "contribution")} in the last 12 months on {count(s["active"], "active day")}; current streak {count(s["current"], "day")}, longest {count(s["longest"], "day")}.</desc>
 <style>{css}</style>
 <defs>{defs}
 <clipPath id="cc"><rect width="{W}" height="{H}" rx="28"/></clipPath>
