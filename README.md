@@ -56,7 +56,7 @@
 
 <img src="assets/h-activity.svg" width="100%" alt="Activity — فعالیت" />
 
-<img src="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/output/stats.svg" width="100%" alt="Live GitHub activity: contributions in the last 12 months, current and longest streak, weekly contributions, stars and top languages" />
+<img src="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/output/stats.svg" width="100%" alt="Live GitHub activity, rebuilt every day: contributions in the last 12 months, the current streak (or active days) and the longest, contributions week by week, stars, public repos, followers, pull requests and top languages" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/output/snake-dark.svg" />
