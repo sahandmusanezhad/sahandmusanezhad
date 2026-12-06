@@ -11,7 +11,9 @@ so that every one counts on his profile. Never push straight to `main`:
 
 1. Commit on a branch.
 2. Push it and open a pull request into `main` that says what changed and why.
-3. Merge it with a merge commit (not squash or rebase) once any checks pass.
+3. Merge it with a merge commit (not squash or rebase) once its *Checks* run
+   (the stats card's tests and a demo card) has passed. Run the tests yourself
+   first: `python3 .github/scripts/test_profile_stats.py`.
 4. After the merge, confirm the *Profile assets* run on `main` succeeded.
 
 The `finish-with-pr` skill has the exact steps. Reply to the owner in Persian.
