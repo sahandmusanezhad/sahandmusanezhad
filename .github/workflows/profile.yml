@@ -23,16 +23,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # The two files both snake steps below draw.
+      SNAKE_OUTPUTS: |
+        dist/snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#161b22,#2e1065,#6d28d9,#a855f7,#f472b6
+        dist/snake-light.svg?color_snake=#7C3AED&color_dots=#ebedf0,#e9d5ff,#c084fc,#a855f7,#7e22ce
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # GitHub sometimes answers the snake's contribution query with an error
+      # page (a "Unicorn!" 5xx failed the whole run on 2026-11-29), so the snake
+      # gets one more try a minute later. A second failure still fails the run.
       - name: Contribution snake
+        id: snake
+        continue-on-error: true
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#161b22,#2e1065,#6d28d9,#a855f7,#f472b6
-            dist/snake-light.svg?color_snake=#7C3AED&color_dots=#ebedf0,#e9d5ff,#c084fc,#a855f7,#7e22ce
+          outputs: ${{ env.SNAKE_OUTPUTS }}
+
+      - name: Wait before the snake's second try
+        if: steps.snake.outcome == 'failure'
+        run: sleep 60
+
+      - name: Contribution snake, second try
+        if: steps.snake.outcome == 'failure'
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: ${{ env.SNAKE_OUTPUTS }}
 
       - name: Stats card
         run: python3 .github/scripts/profile_stats.py --user "${{ github.repository_owner }}" --out dist/stats.svg
