@@ -1,0 +1,25 @@
+name: Checks
+
+# Runs on every pull request into main, so a change to the stats card is tested
+# before it is merged; the Profile assets run only comes after the merge.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  stats-card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test the stats card script
+        run: python3 .github/scripts/test_profile_stats.py -v
+
+      - name: Draw the demo card
+        run: python3 .github/scripts/profile_stats.py --demo --out "$RUNNER_TEMP/stats-demo.svg"
