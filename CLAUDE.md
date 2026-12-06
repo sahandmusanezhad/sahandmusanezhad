@@ -30,14 +30,29 @@ commit), then change the hash and the comment together.
 There is no `<text>` in `assets/`: every word is a `<path>`, so changing a
 figure or a line means redrawing that path in the same lettering.
 
-- The figures on `card-caro.svg` and `card-sorinflow.svg` are Unbounded Bold
-  (`@fontsource/unbounded`, weight 700) at 30px on the baseline y=330, kerned
-  (HarfBuzz reproduces the spacing).
-- The terminal in `about.svg` uses the JetBrains Mono atlas in
-  `.github/scripts/profile_stats.py` (`ATLAS["m5"]`): commands at 17px, their
-  output at 16px, from x=534.4 on baselines 28px apart. A command types itself
-  out through a clip rect 10.2px wide per character plus 6, with `steps()` set
-  to its length.
+The profile is in English only: no Persian script in any SVG, `alt` text or
+the README (the owner's choice, 2026-12-06).
+
+The lettering: Inter Display (Black for the name, Bold for the section titles,
+ExtraBold for figures), Instrument Serif Italic (`@fontsource/instrument-serif`)
+for the one accent word in a line, Inter for prose and JetBrains Mono for
+labels and the terminal. Shapes are HarfBuzz's, kerned.
+
+- The figures on `card-caro.svg` and `card-sorinflow.svg` are Inter Display
+  ExtraBold at 38px on the baseline y=350, kerned. Each glyph is its own
+  `<path>` in a `<g class="dg">` (they slide up one after another) inside a
+  clip rect from 4px left of the figure, 8px wider than it, y=306, 54 high.
+  The first figure starts at x=60; each next one at the previous figure's x
+  plus the wider of it and its label, plus 44.
+- The terminal in `about.svg` is JetBrains Mono, the same shapes as the atlas
+  in `.github/scripts/profile_stats.py` (`ATLAS["m5"]` is the Medium): the
+  prompt `❯` in Bold at 17px from x=514, commands in Medium at 17px and output
+  in Medium at 16px from x=534.4 (the name and the motto in SemiBold), on
+  baselines from y=124, 28px apart. A command types itself out through a clip
+  rect from x=532.4, 10.2px wide per character plus 6, with `steps()` set to
+  its length.
+- The live stats card's figures are `ATLAS["num"]`: Inter Display ExtraBold
+  with tabular digits.
 
 Before replacing a path, redraw the text already there the same way and check
 that it lands on the old path; then draw the new text from the same origin.
