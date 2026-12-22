@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for profile_stats.py: the figures the stats card shows, how it talks to
-the GitHub API, and that it draws a well-formed card. Standard library only:
+"""Tests for profile_stats.py: the figures the skyline shows, how it talks to the
+GitHub API, and that the picture says what the data says. Standard library only:
 
     python3 .github/scripts/test_profile_stats.py
 """
@@ -9,6 +9,9 @@ import importlib.util
 import io
 import json
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 import urllib.error
 import urllib.request
@@ -43,7 +46,13 @@ def user(counts, repos=None, followers=None, prs=None):
 
 def repo(stars, *langs):
     return {"stargazerCount": stars, "languages": {"edges": [
-        {"size": size, "node": {"name": name, "color": color}} for name, size, color in langs]}}
+        {"size": size, "node": {"name": name}} for name, size in langs]}}
+
+
+def year(*weekly):
+    """53 weeks of data: `weekly` contributions at the end, all made on the first day of their week, nothing before."""
+    counts = [0] * (53 - len(weekly)) + list(weekly)
+    return user([c if d == 0 else 0 for c in counts for d in range(7)])
 
 
 class Count(unittest.TestCase):
@@ -82,20 +91,24 @@ class Summarize(unittest.TestCase):
 
     def test_languages_skip_markup_and_notebooks_and_drop_slivers(self):
         s = ps.summarize(user([1], repos=[
-            repo(3, ("Python", 900, "#3572A5"), ("Jupyter Notebook", 5000, "#DA5B0B"), ("HTML", 800, None)),
-            repo(2, ("TypeScript", 95, "#3178c6"), ("Shell", 5, "#89e051"))]))
-        names = [n for n, _, _ in s["langs"]]
+            repo(3, ("Python", 900), ("Jupyter Notebook", 5000), ("HTML", 800)),
+            repo(2, ("TypeScript", 95), ("Shell", 5))]))
+        names = [n for n, _ in s["langs"]]
         self.assertEqual(names, ["Python", "TypeScript"])     # Shell is 0.5%, under the 1% floor
         self.assertAlmostEqual(s["langs"][0][1], 0.9)
         self.assertEqual(s["stars"], 5)
 
-    def test_a_language_without_a_colour_gets_violet(self):
-        s = ps.summarize(user([1], repos=[repo(0, ("Starlark", 10, None))]))
-        self.assertEqual(s["langs"][0][2], "#8B5CF6")
+    def test_a_language_adds_up_across_repositories(self):
+        s = ps.summarize(user([1], repos=[repo(0, ("Python", 10), ("Go", 70)), repo(0, ("Python", 120))]))
+        self.assertEqual(s["langs"], [("Python", 0.65), ("Go", 0.35)])
 
-    def test_the_contributions_only_fallback_leaves_the_chips_empty(self):
+    def test_a_week_knows_its_contributions_and_its_active_days(self):
+        s = ps.summarize(user([0, 3, 0, 1, 0, 0, 9]))
+        self.assertEqual(s["weeks"], [("2026-11-23", 13, 3)])
+
+    def test_the_contributions_only_fallback_leaves_the_rest_unknown(self):
         s = ps.summarize(user([1, 1]))
-        self.assertEqual((s["stars"], s["repos"], s["followers"], s["prs"]), (None, None, None, None))
+        self.assertEqual((s["stars"], s["followers"], s["prs"], s["langs"]), (None, None, None, []))
 
 
 class _Response(io.BytesIO):
@@ -169,26 +182,67 @@ class Fetch(unittest.TestCase):
         self.assertEqual(queries, [ps.QUERY, ps.QUERY_MIN])
 
 
+class Facts(unittest.TestCase):
+    """The lines beside the headline figure."""
+
+    def test_they_say_what_the_data_says(self):
+        s = ps.summarize(user([0, 1, 1, 1, 1, 0, 1, 1, 1], repos=[repo(41, ("Python", 9), ("TypeScript", 1))], followers=62, prs=165))
+        self.assertEqual(ps.facts(s), ["7 active days, 3 days in a row right now, 4 at best",
+                                       "165 pull requests, 41 stars, 62 followers", "Python 90%, TypeScript 10%"])
+
+    def test_nothing_is_said_of_a_zero(self):
+        s = ps.summarize(user([1], repos=[repo(0, ("Python", 1))], followers=0, prs=1))
+        self.assertEqual(ps.facts(s), ["1 active day, 1 day in a row at best", "1 pull request", "Python 100%"])
+
+    def test_contributions_alone_are_enough(self):
+        self.assertEqual(ps.facts(ps.summarize(user([1, 1, 0, 0]))), ["2 active days, 2 days in a row at best"])
+
+
 class Render(unittest.TestCase):
-    def test_the_demo_card_is_well_formed_and_described(self):
-        svg = ps.render(ps.summarize(ps.demo()))
-        root = ET.fromstring(svg)
-        ns = "{http://www.w3.org/2000/svg}"
-        self.assertEqual((root.get("width"), root.get("height")), ("1200", "340"))
-        self.assertEqual(root.find(ns + "title").text, "GitHub activity")
-        self.assertIn("contributions in the last 12 months", root.find(ns + "desc").text)
+    NS = "{http://www.w3.org/2000/svg}"
 
-    def test_every_glyph_used_is_defined(self):
-        svg = ps.render(ps.summarize(user([1, 2, 3], repos=[repo(7, ("Python", 1, "#3572A5"))], followers=57, prs=88)))
-        used = set(re.findall(r'<use href="#([^"]+)"', svg))
-        defined = set(re.findall(r'<path id="([^"]+)"', svg))
+    def buildings(self, svg):
+        """The height of each building in the picture, from left to right."""
+        paths = re.findall(r'<path class="rise"[^>]* d="M([\d.]+) \d+V([\d.]+)', svg)
+        return [ps.STREET - float(top) for _, top in sorted(paths, key=lambda p: float(p[0]))]
+
+    def test_the_demo_is_well_formed_and_described(self):
+        root = ET.fromstring(ps.render(ps.summarize(ps.demo())))
+        self.assertEqual((root.get("width"), root.get("height")), ("1280", "560"))
+        self.assertEqual(root.find(self.NS + "title").text, "GitHub activity")
+        self.assertIn("contributions in the last 12 months", root.find(self.NS + "desc").text)
+
+    def test_a_building_for_each_week_with_contributions_and_none_for_the_rest(self):
+        self.assertEqual(len(self.buildings(ps.render(ps.summarize(year(4, 0, 0, 9, 1))))), 3)
+
+    def test_the_busier_the_week_the_taller_its_building(self):
+        weekly = [5, 1, 80, 12, 300, 13]
+        tall = self.buildings(ps.render(ps.summarize(year(*weekly))))
+        by_height = sorted(range(6), key=lambda i: tall[i])
+        self.assertEqual(by_height, sorted(range(6), key=lambda i: weekly[i]))
+
+    def test_the_busiest_week_is_named_with_its_figure(self):
+        desc = ET.fromstring(ps.render(ps.summarize(year(5, 1363, 80)))).find(self.NS + "desc").text
+        self.assertIn("the busiest had 1,363.", desc)
+
+    def test_a_year_without_contributions_is_drawn_too(self):
+        svg = ps.render(ps.summarize(user([0] * 371)))
+        ET.fromstring(svg)
+        self.assertEqual(self.buildings(svg), [])
+
+    def test_every_reference_is_defined(self):
+        svg = ps.render(ps.summarize(user([1, 2, 3], repos=[repo(7, ("C++", 3), ("Pok\u00e9mon", 2))], followers=57, prs=88)))
+        used = set(re.findall(r'href="#([^"]+)"', svg)) | set(re.findall(r"url\(#([^)]+)\)", svg))
+        defined = re.findall(r' id="([^"]+)"', svg)
         self.assertTrue(used)
-        self.assertLessEqual(used, defined)
+        self.assertLessEqual(used, set(defined))
+        self.assertEqual(len(defined), len(set(defined)), "an id is defined twice")
 
-    def test_a_zero_chip_is_left_out(self):
-        with_stars = ps.render(ps.summarize(user([1], repos=[repo(4, ("Python", 1, "#3572A5"))], followers=0, prs=2)))
-        no_stars = ps.render(ps.summarize(user([1], repos=[repo(0, ("Python", 1, "#3572A5"))], followers=0, prs=2)))
-        self.assertEqual(with_stars.count('rx="16"') - no_stars.count('rx="16"'), 1)
+    def test_it_draws_with_the_standard_library_alone(self):
+        # The workflow installs nothing, so nothing in art/ that this script imports may need a package.
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run([sys.executable, "-S", "-B", ps.__file__, "--demo", "--out", f"{tmp}/skyline.svg"], check=True, capture_output=True)
+            ET.parse(f"{tmp}/skyline.svg")
 
 
 if __name__ == "__main__":
