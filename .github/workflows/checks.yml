@@ -1,6 +1,6 @@
 name: Checks
 
-# Runs on every pull request into main, so a change to the stats card is tested
+# Runs on every pull request into main, so a change to the pictures is tested
 # before it is merged; the Profile assets run only comes after the merge.
 on:
   pull_request:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  stats-card:
+  pictures:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -18,8 +18,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Test the stats card script
+      - name: Test the skyline script
         run: python3 .github/scripts/test_profile_stats.py -v
 
-      - name: Draw the demo card
-        run: python3 .github/scripts/profile_stats.py --demo --out "$RUNNER_TEMP/stats-demo.svg"
+      - name: Draw the demo skyline
+        run: python3 .github/scripts/profile_stats.py --demo --out "$RUNNER_TEMP/skyline-demo.svg"
+
+      # assets/ is drawn by art/: a picture edited by hand, or code changed
+      # without redrawing, fails here.
+      - name: Check that the pictures are what the code draws
+        run: |
+          python3 -m venv "$RUNNER_TEMP/art"
+          "$RUNNER_TEMP/art/bin/pip" install --quiet --requirement art/requirements.txt
+          "$RUNNER_TEMP/art/bin/python" art/build.py --check
