@@ -33,8 +33,8 @@ def calendar(counts, end=dt.date(2026, 11, 29)):
     return {"totalContributions": sum(counts), "weeks": weeks}
 
 
-def user(counts, repos=None, followers=None, prs=None):
-    u = {"contributionsCollection": {"contributionCalendar": calendar(counts)}}
+def user(counts, repos=None, followers=None, prs=None, hidden=0):
+    u = {"contributionsCollection": {"contributionCalendar": calendar(counts), "restrictedContributionsCount": hidden}}
     if prs is not None:
         u["contributionsCollection"]["totalPullRequestContributions"] = prs
     if repos is not None:
@@ -192,7 +192,14 @@ class Facts(unittest.TestCase):
 
     def test_nothing_is_said_of_a_zero(self):
         s = ps.summarize(user([1], repos=[repo(0, ("Python", 1))], followers=0, prs=1))
-        self.assertEqual(ps.facts(s), ["1 active day, 1 day in a row at best", "1 pull request", "Python 100%"])
+        self.assertEqual(ps.facts(s), ["1 active day, 1 day in a row at best", "1 pull request"])
+
+    def test_pull_requests_are_left_out_while_part_of_the_year_is_private(self):
+        s = ps.summarize(user([1, 1], repos=[repo(38, ("Python", 1))], followers=81, prs=19, hidden=1400))
+        self.assertEqual(ps.facts(s), ["2 active days, 2 days in a row right now, 2 at best", "38 stars, 81 followers"])
+
+    def test_a_single_language_is_not_worth_a_line(self):
+        self.assertEqual(len(ps.facts(ps.summarize(user([1], repos=[repo(0, ("Python", 1))])))), 1)
 
     def test_contributions_alone_are_enough(self):
         self.assertEqual(ps.facts(ps.summarize(user([1, 1, 0, 0]))), ["2 active days, 2 days in a row at best"])

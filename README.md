@@ -12,13 +12,13 @@
 
 <br />
 
-<p align="center"><a href="https://github.com/sahandmusanezhad/caro"><img src="assets/poster-caro.svg" width="50%" alt="Film poster for CARO: the red coupe head-on in a tunnel with its lights on. What is that used car worth? CARO answers with evidence, or says why it can't." /></a><a href="https://sorinflow.com"><img src="assets/poster-sorinflow.svg" width="50%" alt="Film poster for SorinFlow: an apartment building at night, its lit windows showing small scenes of people at home, the red coupe parked in front. Collects property listings, cleans them, and turns them into leads an agent can work." /></a></p>
+<p align="center"><a href="https://caro-rho.vercel.app"><img src="assets/poster-caro.svg" width="50%" alt="Film poster for CARO: the red coupe head-on in a tunnel with its lights on. What is that used car worth? CARO answers with evidence, or says why it can't." /></a><a href="https://sorinflow.com"><img src="assets/poster-sorinflow.svg" width="50%" alt="Film poster for SorinFlow: an apartment building at night, its lit windows showing small scenes of people at home, the red coupe parked in front. Collects property listings, cleans them, and turns them into leads an agent can work." /></a></p>
 
 ### CARO
 
 CARO reads used-car listings and works out what a car is worth, with the evidence behind the figure. Then a reviewer written in code tries to prove that answer wrong. When the evidence is too thin, CARO says so instead of guessing. You can see that today: the live site shows 492 real listings but won't rank them, because no price model has passed CARO's own acceptance test yet.
 
-[**Live demo**](https://caro-rho.vercel.app) &nbsp; [Source code](https://github.com/sahandmusanezhad/caro) &nbsp; [Architecture](https://github.com/sahandmusanezhad/caro/blob/main/docs/ARCHITECTURE.md) &nbsp; [Decision log](https://github.com/sahandmusanezhad/caro/blob/main/docs/DECISIONS.md)
+[**caro-rho.vercel.app**](https://caro-rho.vercel.app) &nbsp; The source is private.
 
 ### SorinFlow Data Manager
 
@@ -40,7 +40,7 @@ SorinFlow runs the data side of a real-estate agency. It collects listings from 
 
 <br />
 
-<p align="center"><img src="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/output/skyline.svg" width="100%" alt="My last 12 months on GitHub as a city: one building for each week, taller the more I contributed, with the total, streaks, pull requests, stars, followers and top languages above it. Redrawn every day." /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/output/skyline.svg" width="100%" alt="My last 12 months on GitHub as a city: one building for each week, taller the more I contributed, with the total, the active days and the streaks above it. Redrawn every day." /></p>
 
 This is my last 12 months on GitHub: one building for each week, taller the more I contributed. It redraws itself every day.
 
