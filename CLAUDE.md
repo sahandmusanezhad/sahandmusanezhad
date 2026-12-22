@@ -74,8 +74,8 @@ Rules every picture keeps:
   everything is there and readable, so an animation starts from a hidden state in
   its keyframes and never in the element itself.
 - **Link only to what a visitor can open.** Both projects' repositories are
-  private (CARO's since December 2026), so the page links to their live sites. Ask
-  the owner before linking to a repository, and check it without a login first.
+  private, and CARO's stays so (the owner's choice, 2026-12-22), so the page links
+  to their live sites. Check any new link to a repository without a login first.
 - **Figures that change stay out of the pictures.** They go in the README's text,
   or in the skyline, which is redrawn every day.
 - The README's `alt` text says what each picture shows. Change the two together.
