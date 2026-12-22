@@ -40,6 +40,7 @@ query($login: String!) {
     }
     contributionsCollection {
       totalPullRequestContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
@@ -136,6 +137,10 @@ def summarize(user):
             if name in SKIP_LANGUAGES:
                 continue
             langs[name] = langs.get(name, 0) + e["size"]
+    # The job's token sees public repositories only. The calendar still counts private work, the pull requests do not,
+    # so while some of the year is hidden their number would be a fraction passed off as the whole.
+    made = user["contributionsCollection"]
+    prs = None if made.get("restrictedContributionsCount") else made.get("totalPullRequestContributions")
     total = sum(langs.values()) or 1
     top = sorted(langs.items(), key=lambda kv: -kv[1])[:3]
     return dict(
@@ -143,7 +148,7 @@ def summarize(user):
         active=sum(1 for c in counts if c > 0),
         stars=stars if repos["totalCount"] is not None else None,
         followers=(user.get("followers") or {}).get("totalCount"),
-        prs=user["contributionsCollection"].get("totalPullRequestContributions"),
+        prs=prs,
         langs=[(n, s / total) for n, s in top if s / total >= 0.01],
         updated=days[-1][0] if days else dt.date.today().isoformat())
 
@@ -185,7 +190,7 @@ def facts(s):
     more = [count(v, noun) for v, noun in ((s["prs"], "pull request"), (s["stars"], "star"), (s["followers"], "follower")) if v]
     if more:
         lines.append(", ".join(more))
-    if s["langs"]:
+    if len(s["langs"]) > 1:            # "Python 100%" tells nobody anything
         lines.append(", ".join(f"{name} {round(100 * share)}%" for name, share in s["langs"]))
     return lines
 
