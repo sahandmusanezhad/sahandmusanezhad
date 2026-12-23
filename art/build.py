@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Redraw every picture in the README except the live skyline, which .github/scripts/profile_stats.py draws each day.
+"""Redraw every picture in the README except the drive, which the Commit Cruise workflow draws each day.
 
     pip install -r art/requirements.txt
     python3 art/build.py                  # writes assets/*.svg

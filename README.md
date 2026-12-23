@@ -40,16 +40,16 @@ SorinFlow runs the data side of a real-estate agency. It collects listings from 
 
 <br />
 
-<p align="center"><img src="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/output/skyline.svg" width="100%" alt="My last 12 months on GitHub as a city: one building for each week, taller the more I contributed, with the total, the active days and the streaks above it. Redrawn every day." /></p>
+<p align="center"><a href="https://github.com/sahandmusanezhad/commit-cruise"><img src="https://raw.githubusercontent.com/sahandmusanezhad/sahandmusanezhad/commit-cruise/drive.svg" width="100%" alt="A drive through my last 12 months on GitHub: at dusk, the red coupe passes one building for each week, taller the more I contributed, with snow-topped Mount Sahand behind them and the total, the active days and the streaks above. Redrawn every day." /></a></p>
 
-This is my last 12 months on GitHub: one building for each week, taller the more I contributed. It redraws itself every day.
+This is my last 12 months on GitHub: one building for each week, taller the more I contributed. It redraws itself every day. Want one on your profile? It's [**Commit Cruise**](https://github.com/sahandmusanezhad/commit-cruise), my free GitHub Action.
 
 <br />
 
 <p align="center"><a href="mailto:sahand.mosanejad4488@gmail.com"><img src="assets/end.svg" width="100%" alt="Got messy data? Let's clean it up. The red coupe drives off towards Mount Sahand, its number plate reading EMAIL ME." /></a></p>
 
 <p align="center">
-  <sub>Every picture on this page is drawn by <a href="https://github.com/sahandmusanezhad/sahandmusanezhad/tree/main/art">Python in this repository</a>.</sub>
+  <sub>Every picture on this page is drawn by Python, in <a href="https://github.com/sahandmusanezhad/sahandmusanezhad/tree/main/art">this repository</a> or in Commit Cruise.</sub>
   <br /><br />
   <img src="https://komarev.com/ghpvc/?username=sahandmusanezhad&label=PROFILE%20VIEWS&color=B71C28&style=flat-square" alt="Profile views" />
 </p>

@@ -1,8 +1,10 @@
 # Working in this repository
 
 This is Sahand's GitHub profile: `README.md`, the pictures in `assets/`, the
-Python in `art/` that draws them, and the *Profile assets* workflow that redraws
-the live skyline on the `output` branch every day.
+Python in `art/` that draws them, and the *Commit Cruise* workflow that redraws
+the drive through the last 12 months on the `commit-cruise` branch every day. The
+*Profile assets* workflow still redraws the skyline that stood there before, on
+the `output` branch; the page no longer shows it.
 
 ## Every task ends in a merged pull request
 
@@ -64,7 +66,8 @@ only, no `<text>`, no filters, a still version, `alt` text); the rest are yours 
 - **English only**: no Persian script in any SVG, `alt` text or the README (the
   owner's choice, 2026-12-06).
 - **Only CARO and SorinFlow** are shown as projects, and the anime portrait stays
-  (the owner's choices).
+  (the owner's choices). The drive links to the action that draws it, the owner's
+  public `commit-cruise` (the owner's choice, 2026-12-23).
 - **No `<text>`.** An SVG in an `<img>` cannot load a font, so words are outlines,
   through `lettering.py`. The faces are Big Shoulders (names, titles, the
   headline figure) and Barlow Condensed (everything else).
@@ -80,5 +83,5 @@ only, no `<text>`, no filters, a still version, `alt` text); the rest are yours 
   private, and CARO's stays so (the owner's choice, 2026-12-22), so the page links
   to their live sites. Check any new link to a repository without a login first.
 - **Figures that change stay out of the pictures.** They go in the README's text,
-  or in the skyline, which is redrawn every day.
+  or in the drive, which is redrawn every day.
 - The README's `alt` text says what each picture shows. Change the two together.

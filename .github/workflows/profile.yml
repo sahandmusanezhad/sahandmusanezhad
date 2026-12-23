@@ -1,7 +1,7 @@
 name: Profile assets
 
-# Redraws the live part of the README, the skyline of the last 12 months, and
-# publishes it to the `output` branch the README reads it from.
+# Redraws the skyline of the last 12 months and publishes it to the `output`
+# branch. The README showed it until the drive (commit-cruise.yml) took its place.
 on:
   schedule:
     - cron: "17 2 * * *"
