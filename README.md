@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/hero.svg" width="100%" alt="Sahand Musanezhad. A city at dusk whose towers spell SAHAND, a neon rooftop sign reading MUSANEZHAD, snow-topped Mount Sahand behind it, and a red coupe driving past on the wet road. Credits: Python, data engineering, machine learning." /></p>
 
 <p align="center">
-  <a href="https://caro-rho.vercel.app"><img src="assets/plate-caro.svg" height="50" alt="CARO live demo" /></a>&nbsp;&nbsp;
+  <a href="https://caro-site-61p.pages.dev"><img src="assets/plate-caro.svg" height="50" alt="CARO live demo" /></a>&nbsp;&nbsp;
   <a href="https://sorinflow.com"><img src="assets/plate-sorinflow.svg" height="50" alt="sorinflow.com" /></a>&nbsp;&nbsp;
   <a href="mailto:sahand.mosanejad4488@gmail.com"><img src="assets/plate-email.svg" height="50" alt="Email me" /></a>
 </p>
@@ -12,13 +12,13 @@
 
 <br />
 
-<p align="center"><a href="https://caro-rho.vercel.app"><img src="assets/poster-caro.svg" width="50%" alt="Film poster for CARO: the red coupe head-on in a tunnel with its lights on. What is that used car worth? CARO answers with evidence, or says why it can't." /></a><a href="https://sorinflow.com"><img src="assets/poster-sorinflow.svg" width="50%" alt="Film poster for SorinFlow: an apartment building at night, its lit windows showing small scenes of people at home, the red coupe parked in front. Collects property listings, cleans them, and turns them into leads an agent can work." /></a></p>
+<p align="center"><a href="https://caro-site-61p.pages.dev"><img src="assets/poster-caro.svg" width="50%" alt="Film poster for CARO: the red coupe head-on in a tunnel with its lights on. What is that used car worth? CARO answers with evidence, or says why it can't." /></a><a href="https://sorinflow.com"><img src="assets/poster-sorinflow.svg" width="50%" alt="Film poster for SorinFlow: an apartment building at night, its lit windows showing small scenes of people at home, the red coupe parked in front. Collects property listings, cleans them, and turns them into leads an agent can work." /></a></p>
 
 ### CARO
 
 CARO reads used-car listings and works out what a car is worth, with the evidence behind the figure. Then a reviewer written in code tries to prove that answer wrong. When the evidence is too thin, CARO says so instead of guessing. You can see that today: the live site shows 492 real listings but won't rank them, because no price model has passed CARO's own acceptance test yet.
 
-[**caro-rho.vercel.app**](https://caro-rho.vercel.app) &nbsp; The source is private.
+[**caro-site-61p.pages.dev**](https://caro-site-61p.pages.dev) &nbsp; The source is private.
 
 ### SorinFlow Data Manager
 
@@ -35,7 +35,7 @@ SorinFlow runs the data side of a real-estate agency. It collects listings from 
 | **Engine**: data and models | Python, NumPy, pandas, scikit-learn, TensorFlow |
 | **Gearbox**: APIs and storage | FastAPI, SQLAlchemy, PostgreSQL, Redis |
 | **Bodywork**: what people see | TypeScript, Next.js, React, Tailwind CSS |
-| **Chassis**: what it all runs on | Docker, Kubernetes (k3s), Traefik, Nginx, Linux, Vercel |
+| **Chassis**: what it all runs on | Docker, Kubernetes (k3s), Traefik, Nginx, Linux |
 | **Sensors**: collecting and checking | Playwright, GitHub Actions |
 
 <br />
