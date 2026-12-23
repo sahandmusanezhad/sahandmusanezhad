@@ -12,10 +12,10 @@ account, so that every one counts on the profile. Never push straight to `main`:
 1. Commit on a branch.
 2. Push it and open a pull request into `main` that says what changed and why.
 3. Merge it with a merge commit (not squash or rebase) once its *Checks* run
-   (the skyline's tests, a demo skyline, and that `assets/` is what `art/`
-   draws) has passed. Run them yourself first:
-   `python3 .github/scripts/test_profile_stats.py` and
-   `python3 art/build.py --check`.
+   (the skyline's tests, the rules below that a test can check, a demo skyline,
+   and that `assets/` is what `art/` draws) has passed. Run them yourself first:
+   `python3 .github/scripts/test_profile_stats.py`,
+   `python3 .github/scripts/test_pictures.py` and `python3 art/build.py --check`.
 4. After the merge, confirm the *Profile assets* run on `main` succeeded.
 
 The `finish-with-pr` skill has the exact steps. Reply to the owner in Persian.
@@ -56,7 +56,8 @@ The live skyline is `.github/scripts/profile_stats.py`. It runs in Actions with
 nothing installed, so it may import only `night.py` and `car.py` from `art/`, and
 those two may import only the standard library.
 
-Rules every picture keeps:
+Rules every picture keeps. `test_pictures.py` checks the ones a test can see (English
+only, no `<text>`, no filters, a still version, `alt` text); the rest are yours to keep:
 
 - **English only**: no Persian script in any SVG, `alt` text or the README (the
   owner's choice, 2026-12-06).
