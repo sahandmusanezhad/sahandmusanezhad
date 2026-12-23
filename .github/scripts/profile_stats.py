@@ -92,6 +92,8 @@ def _fetch(query, login, token):
             with urllib.request.urlopen(req, timeout=30) as r:
                 data = json.load(r)
             if data.get("errors"):
+                if any(e.get("type") == "NOT_FOUND" and e.get("path") == ["user"] for e in data["errors"]):
+                    raise SystemExit(f"no such user: {login}")
                 raise QueryError(json.dumps(data["errors"])[:500])
             return data["data"]["user"]
         except QueryError:
