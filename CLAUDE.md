@@ -22,10 +22,12 @@ The `finish-with-pr` skill has the exact steps. Reply to the owner in Persian.
 
 ## The workflow's actions are pinned
 
-Each action in `.github/workflows/profile.yml` is pinned to the full commit
-its release tag pointed at, with the release named in a comment beside it, so
-a moved tag cannot change a job that can push here. To bump one, look the new
-tag up with `git ls-remote https://github.com/OWNER/REPO refs/tags/TAG
+Each action in `.github/workflows/` is pinned to the full commit its release tag
+pointed at, with the release named in a comment beside it, so a moved tag cannot
+change what runs here (*Profile assets* can push to this repository). *Checks*
+fails on one that is not, or on one release with two hashes
+(`test_workflows.py`). To bump one, change it in every workflow that uses it:
+look the new tag up with `git ls-remote https://github.com/OWNER/REPO refs/tags/TAG
 'refs/tags/TAG^{}'` (an annotated tag also lists a `^{}` line; use that
 commit), then change the hash and the comment together.
 
