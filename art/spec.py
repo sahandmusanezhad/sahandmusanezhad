@@ -13,7 +13,7 @@ LOGOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 PARTS = (
     ("Bodywork", ("TypeScript", "Next.js", "React", "Tailwind CSS"), (548, 74), (330, 6), (0, 1)),
     ("Engine", ("Python", "NumPy", "pandas", "scikit-learn", "TensorFlow"), (884, 74), (622, 104), (0, 1)),
-    ("Chassis", ("Docker", "Kubernetes", "Traefik", "Nginx", "Linux", "Vercel"), (56, 578), (330, 197), (0, -1)),
+    ("Chassis", ("Docker", "Kubernetes", "Traefik", "Nginx", "Linux"), (56, 578), (330, 197), (0, -1)),
     ("Gearbox", ("FastAPI", "SQLAlchemy", "PostgreSQL", "Redis"), (560, 578), (520, 158), (0, -1)),
     ("Sensors", ("Playwright", "GitHub Actions"), (944, 578), (872, 160), (0, -1)),
 )
