@@ -1,0 +1,20 @@
+name: Commit Cruise
+
+# Draws the drive through the last 12 months that the README shows, with the
+# owner's own action, and keeps it on the `commit-cruise` branch.
+on:
+  push:
+    paths: [.github/workflows/commit-cruise.yml]
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cruise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: sahandmusanezhad/commit-cruise@541ee544ba31ff00aae6d91a64667340085effd7 # v1.0.0

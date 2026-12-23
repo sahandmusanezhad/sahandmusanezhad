@@ -7,7 +7,7 @@ pip install -r art/requirements.txt
 python3 art/build.py
 ```
 
-The skyline of my last 12 months is drawn by [`profile_stats.py`](../.github/scripts/profile_stats.py), which runs on GitHub Actions every day and uses the same sky, mountain and car.
+The drive through my last 12 months is the exception: [Commit Cruise](https://github.com/sahandmusanezhad/commit-cruise), an action I made for any profile, draws it on GitHub Actions every day with the same mountain and car.
 
 A few things that made it work:
 
