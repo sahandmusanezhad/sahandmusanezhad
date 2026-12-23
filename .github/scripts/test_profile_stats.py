@@ -168,6 +168,11 @@ class Fetch(unittest.TestCase):
         with self.assertRaises(ps.QueryError):
             self.run_fetch({"errors": [{"message": "Resource not accessible"}]})
 
+    def test_a_login_nobody_has_is_said_plainly(self):
+        result, waits, calls = self.run_fetch({"data": {"user": None}, "errors": [
+            {"type": "NOT_FOUND", "path": ["user"], "message": "Could not resolve to a User with the login of 'someone'."}]})
+        self.assertEqual((result, waits, calls), ("no such user: someone", [], 1))
+
     def test_a_refused_full_query_falls_back_to_contributions_only(self):
         queries = []
 
