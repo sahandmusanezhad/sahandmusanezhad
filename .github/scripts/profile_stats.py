@@ -72,6 +72,13 @@ class QueryError(RuntimeError):
     pass
 
 
+def passing(errors):
+    """Whether GraphQL's errors are GitHub's own trouble, which can pass: over the rate limit, or "Something went wrong
+    while executing your query". Both come with a 200, so the HTTP status does not tell them from a refused query."""
+    return any(e.get("type") in ("RATE_LIMITED", "RATE_LIMIT") or e.get("message", "").startswith("Something went wrong")
+               for e in errors)
+
+
 def fetch(login, token):
     try:
         return _fetch(QUERY, login, token)
@@ -94,8 +101,11 @@ def _fetch(query, login, token):
             if data.get("errors"):
                 if any(e.get("type") == "NOT_FOUND" and e.get("path") == ["user"] for e in data["errors"]):
                     raise SystemExit(f"no such user: {login}")
-                raise QueryError(json.dumps(data["errors"])[:500])
-            return data["data"]["user"]
+                last = QueryError(json.dumps(data["errors"])[:500])
+                if not passing(data["errors"]):
+                    raise last
+            else:
+                return data["data"]["user"]
         except QueryError:
             raise
         except urllib.error.HTTPError as e:
@@ -108,6 +118,8 @@ def _fetch(query, login, token):
             last = e
         if attempt + 1 < attempts:  # after the last try there is nothing left to wait for
             time.sleep(2 ** attempt * 3)
+    if isinstance(last, QueryError):  # a smaller query may still get through
+        raise last
     raise SystemExit(f"GitHub API failed: {last}")
 
 

@@ -164,9 +164,24 @@ class Fetch(unittest.TestCase):
         result, waits, calls = self.run_fetch(urllib.error.URLError("blip"), {"data": {"user": {"login": "x"}}})
         self.assertEqual((result, waits, calls), ({"login": "x"}, [3], 2))
 
-    def test_graphql_errors_are_not_retried(self):
-        with self.assertRaises(ps.QueryError):
-            self.run_fetch({"errors": [{"message": "Resource not accessible"}]})
+    def test_a_refused_query_is_not_retried(self):
+        refused = {"errors": [{"type": "FORBIDDEN", "message": "Resource not accessible by integration"}]}
+        with self.assertRaises(ps.QueryError):          # a second try would have got the answer
+            self.run_fetch(refused, {"data": {"user": {"login": "x"}}})
+
+    PASSING = ({"type": "RATE_LIMITED", "message": "API rate limit exceeded"},
+               {"message": "Something went wrong while executing your query. This may be the result of a timeout."})
+
+    def test_githubs_own_trouble_is_retried_though_it_comes_with_a_200(self):
+        for error in self.PASSING:
+            with self.subTest(error=error):
+                result, waits, calls = self.run_fetch({"data": None, "errors": [error]}, {"data": {"user": {"login": "x"}}})
+                self.assertEqual((result, waits, calls), ({"login": "x"}, [3], 2))
+
+    def test_trouble_that_does_not_pass_leaves_the_smaller_query_to_try(self):
+        for error in self.PASSING:
+            with self.subTest(error=error), self.assertRaises(ps.QueryError):
+                self.run_fetch({"data": None, "errors": [error]})
 
     def test_a_login_nobody_has_is_said_plainly(self):
         result, waits, calls = self.run_fetch({"data": {"user": None}, "errors": [
