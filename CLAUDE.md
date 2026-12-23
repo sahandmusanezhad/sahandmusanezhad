@@ -2,9 +2,7 @@
 
 This is Sahand's GitHub profile: `README.md`, the pictures in `assets/`, the
 Python in `art/` that draws them, and the *Commit Cruise* workflow that redraws
-the drive through the last 12 months on the `commit-cruise` branch every day. The
-*Profile assets* workflow still redraws the skyline that stood there before, on
-the `output` branch; the page no longer shows it.
+the drive through the last 12 months on the `commit-cruise` branch every day.
 
 ## Every task ends in a merged pull request
 
@@ -14,11 +12,12 @@ account, so that every one counts on the profile. Never push straight to `main`:
 1. Commit on a branch.
 2. Push it and open a pull request into `main` that says what changed and why.
 3. Merge it with a merge commit (not squash or rebase) once its *Checks* run
-   (the skyline's tests, the rules below that a test can check, a demo skyline,
-   and that `assets/` is what `art/` draws) has passed. Run them yourself first:
-   `python3 .github/scripts/test_profile_stats.py`,
-   `python3 .github/scripts/test_pictures.py` and `python3 art/build.py --check`.
-4. After the merge, confirm the *Profile assets* run on `main` succeeded.
+   (the rules below that a test can check, that every action is pinned, and that
+   `assets/` is what `art/` draws) has passed. Run them yourself first:
+   `python3 .github/scripts/test_pictures.py`,
+   `python3 .github/scripts/test_workflows.py` and `python3 art/build.py --check`.
+4. After a merge that changes `commit-cruise.yml`, confirm the *Commit Cruise* run
+   on `main` succeeded. No other merge starts a run.
 
 The `finish-with-pr` skill has the exact steps. Reply to the owner in Persian.
 
@@ -26,7 +25,7 @@ The `finish-with-pr` skill has the exact steps. Reply to the owner in Persian.
 
 Each action in `.github/workflows/` is pinned to the full commit its release tag
 pointed at, with the release named in a comment beside it, so a moved tag cannot
-change what runs here (*Profile assets* can push to this repository). *Checks*
+change what runs here (*Commit Cruise* can push to this repository). *Checks*
 fails on one that is not, or on one release with two hashes
 (`test_workflows.py`). To bump one, change it in every workflow that uses it:
 look the new tag up with `git ls-remote https://github.com/OWNER/REPO refs/tags/TAG
@@ -54,11 +53,10 @@ Sahand is a mountain, CARO is cars, SorinFlow is homes.
 | `avatar.py` | the profile picture; `assets/avatar.png` is this SVG at 1000px, and only the owner can upload it |
 | `night.py`, `car.py` | the palette, sky, mountain and car every scene shares |
 | `world.py`, `lettering.py` | letter towers, neon, and text as outlines |
-| `atlas.py`, `glyphs.json` | the outlines the live skyline writes with |
 
-The live skyline is `.github/scripts/profile_stats.py`. It runs in Actions with
-nothing installed, so it may import only `night.py` and `car.py` from `art/`, and
-those two may import only the standard library.
+The drive is not drawn here. *Commit Cruise* runs the owner's public action of the
+same name (`sahandmusanezhad/commit-cruise`), which has its own copy of the
+mountain and the car: change the drive there, release it, then bump the action here.
 
 Rules every picture keeps. `test_pictures.py` checks the ones a test can see (English
 only, no `<text>`, no filters, a still version, `alt` text); the rest are yours to keep:

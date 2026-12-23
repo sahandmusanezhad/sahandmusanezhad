@@ -1,4 +1,4 @@
-"""The car, side on, driving right: a long-hood fastback. Local space 890 x 232, tyres on y=232. Standard library only."""
+"""The car, side on, driving right: a long-hood fastback. Local space 890 x 232, tyres on y=232."""
 
 BODY = ("M14 78C26 79 38 86 58 85C96 82 136 68 176 52C218 34 262 14 312 7C340 3 372 2 396 5C420 8 440 16 458 27L548 78"
         "C590 80 622 74 660 72C704 70 752 77 792 92C826 104 850 118 864 134C874 146 878 160 876 174C874 188 866 197 850 200L776 203"
