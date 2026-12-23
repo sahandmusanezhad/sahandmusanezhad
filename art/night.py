@@ -1,5 +1,4 @@
-"""The night the profile is set in: its colours, dusk sky, Mount Sahand and the city. Standard library only, because the
-live skyline (.github/scripts/profile_stats.py) draws with it in CI, where nothing is installed."""
+"""The night the profile is set in: its colours, dusk sky, Mount Sahand and the city."""
 import random
 from car import glow, num
 

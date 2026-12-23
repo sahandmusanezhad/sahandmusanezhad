@@ -12,5 +12,6 @@ description: Use at the end of every task in this repository, and whenever the o
    changed, why, and how it was checked.
 5. Wait for the pull request's *Checks* run. Never merge a red one.
 6. Merge with a **merge commit** — not squash, not rebase.
-7. Pushes to `main` run *Profile assets*; confirm that run succeeded.
+7. A merge that changes `commit-cruise.yml` runs *Commit Cruise* on `main`;
+   confirm that run succeeded. No other merge starts a run.
 8. Tell the owner, in Persian, the pull request's link and that it is merged.

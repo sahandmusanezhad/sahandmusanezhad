@@ -8,7 +8,6 @@
 import sys
 from pathlib import Path
 
-import atlas
 import avatar
 import driver
 import end
@@ -31,7 +30,6 @@ def scenes():
     yield ASSETS / "avatar.svg", avatar.build()
     for name, args in plates.PLATES.items():
         yield ASSETS / f"{name}.svg", plates.plate(*args)
-    yield HERE / "glyphs.json", atlas.dump()
 
 
 def main():

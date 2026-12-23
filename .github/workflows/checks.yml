@@ -1,7 +1,7 @@
 name: Checks
 
 # Runs on every pull request into main, so a change to the pictures is tested
-# before it is merged; the Profile assets run only comes after the merge.
+# before it is merged.
 on:
   pull_request:
     branches: [main]
@@ -18,17 +18,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Test the skyline script
-        run: python3 .github/scripts/test_profile_stats.py -v
-
       - name: Test that the pictures and the README keep their rules
         run: python3 .github/scripts/test_pictures.py -v
 
       - name: Test that every action is pinned
         run: python3 .github/scripts/test_workflows.py -v
-
-      - name: Draw the demo skyline
-        run: python3 .github/scripts/profile_stats.py --demo --out "$RUNNER_TEMP/skyline-demo.svg"
 
       # assets/ is drawn by art/: a picture edited by hand, or code changed
       # without redrawing, fails here.
