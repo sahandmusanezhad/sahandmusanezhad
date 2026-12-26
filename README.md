@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://caro-site-61p.pages.dev"><img src="assets/plate-caro.svg" height="50" alt="CARO live demo" /></a>&nbsp;&nbsp;
-  <a href="https://sorinflow.com"><img src="assets/plate-sorinflow.svg" height="50" alt="sorinflow.com" /></a>&nbsp;&nbsp;
+  <a href="https://sahandmusanezhad.github.io/sorinflow-data-manager/dashboard/"><img src="assets/plate-sorinflow.svg" height="50" alt="SorinFlow demo" /></a>&nbsp;&nbsp;
   <a href="mailto:sahand.mosanejad4488@gmail.com"><img src="assets/plate-email.svg" height="50" alt="Email me" /></a>
 </p>
 
@@ -12,7 +12,7 @@
 
 <br />
 
-<p align="center"><a href="https://caro-site-61p.pages.dev"><img src="assets/poster-caro.svg" width="50%" alt="Film poster for CARO: the red coupe head-on in a tunnel with its lights on. What is that used car worth? CARO answers with evidence, or says why it can't." /></a><a href="https://sorinflow.com"><img src="assets/poster-sorinflow.svg" width="50%" alt="Film poster for SorinFlow: an apartment building at night, its lit windows showing small scenes of people at home, the red coupe parked in front. Collects property listings, cleans them, and turns them into leads an agent can work." /></a></p>
+<p align="center"><a href="https://caro-site-61p.pages.dev"><img src="assets/poster-caro.svg" width="50%" alt="Film poster for CARO: the red coupe head-on in a tunnel with its lights on. What is that used car worth? CARO answers with evidence, or says why it can't." /></a><a href="https://sahandmusanezhad.github.io/sorinflow-data-manager/dashboard/"><img src="assets/poster-sorinflow.svg" width="50%" alt="Film poster for SorinFlow: an apartment building at night, its lit windows showing small scenes of people at home, the red coupe parked in front. Collects property listings, cleans them, and turns them into leads an agent can work." /></a></p>
 
 ### CARO
 
@@ -24,7 +24,7 @@ CARO reads used-car listings and works out what a car is worth, with the evidenc
 
 SorinFlow runs the data side of a real-estate agency. It collects listings from Divar, keeps them as one clean inventory, and moves them through a CRM with a daily call queue. Six AI agents help along the way, from reading listings and tagging photos to matching homes with buyers.
 
-[**sorinflow.com**](https://sorinflow.com) &nbsp; Built with [TECSO](https://github.com/Tecso-Dev). The source is private.
+[**Open the live demo**](https://sahandmusanezhad.github.io/sorinflow-data-manager/dashboard/) &nbsp; In Persian, with an invented agency's data. Built with [TECSO](https://github.com/Tecso-Dev). The source is [public](https://github.com/sahandmusanezhad/sorinflow-data-manager).
 
 <br />
 
