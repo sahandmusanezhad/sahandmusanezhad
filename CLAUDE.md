@@ -79,9 +79,9 @@ only, no `<text>`, no filters, a still version, `alt` text); the rest are yours 
   its keyframes and never in the element itself.
 - **Link only to what a visitor can open.** CARO's repository is private and
   stays so (the owner's choice, 2026-12-22), so the page links to its live site.
-  SorinFlow's is public, and its plate, poster and link open its live demo (the
-  owner's choice, 2026-12-26). Check any new link to a repository without a login
-  first.
+  SorinFlow's is public, and its plate, poster and link open the first page of its
+  live demo, not the panel behind it (the owner's choice, 2026-12-26). Check any
+  new link to a repository without a login first.
 - **Figures that change stay out of the pictures.** They go in the README's text,
   or in the drive, which is redrawn every day.
 - The README's `alt` text says what each picture shows. Change the two together.
