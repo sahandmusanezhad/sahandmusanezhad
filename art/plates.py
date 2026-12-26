@@ -26,4 +26,4 @@ def plate(text, icon, title, delay):
     return svg(w, H, title, title, o, d, css, r=18)
 
 
-PLATES = {"plate-caro": ("CARO LIVE DEMO", "play", "CARO live demo", 1.2), "plate-sorinflow": ("SORINFLOW.COM", "home", "sorinflow.com", 1.6), "plate-email": ("EMAIL ME", "mail", "Email me", 2.0)}
+PLATES = {"plate-caro": ("CARO LIVE DEMO", "play", "CARO live demo", 1.2), "plate-sorinflow": ("SORINFLOW DEMO", "home", "SorinFlow demo", 1.6), "plate-email": ("EMAIL ME", "mail", "Email me", 2.0)}

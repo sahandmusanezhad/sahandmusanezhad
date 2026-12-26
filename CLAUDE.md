@@ -77,9 +77,11 @@ only, no `<text>`, no filters, a still version, `alt` text); the rest are yours 
 - **The still frame is complete.** Without animation (`prefers-reduced-motion`)
   everything is there and readable, so an animation starts from a hidden state in
   its keyframes and never in the element itself.
-- **Link only to what a visitor can open.** Both projects' repositories are
-  private, and CARO's stays so (the owner's choice, 2026-12-22), so the page links
-  to their live sites. Check any new link to a repository without a login first.
+- **Link only to what a visitor can open.** CARO's repository is private and
+  stays so (the owner's choice, 2026-12-22), so the page links to its live site.
+  SorinFlow's is public, and its plate, poster and link open its live demo (the
+  owner's choice, 2026-12-26). Check any new link to a repository without a login
+  first.
 - **Figures that change stay out of the pictures.** They go in the README's text,
   or in the drive, which is redrawn every day.
 - The README's `alt` text says what each picture shows. Change the two together.
